@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roommate Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Login -->
+    <div id="auth-screen" class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo">Roommate</div>
+        <p class="auth-sub">Find compatible roommates by location, budget, and lifestyle.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="username" value="alex@demo.com" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              autocomplete="current-password"
+              value="demo123"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Log in</button>
+          <p id="login-error" class="error-msg" role="alert"></p>
+        </form>
+
+        <details class="auth-details">
+          <summary style="cursor: pointer; color: var(--muted); font-size: 0.9rem; margin-top: 1rem">
+            New here? Create an account
+          </summary>
+          <form id="register-form" style="margin-top: 1rem" novalidate>
+            <div class="field">
+              <label for="reg-name">Name</label>
+              <input id="reg-name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input id="reg-password" type="password" minlength="4" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn btn-ghost">Register</button>
+            <p id="register-error" class="error-msg" role="alert"></p>
+          </form>
+        </details>
+
+        <p class="auth-hint">
+          MVP demo: credentials are prefilled — click <strong>Log in</strong> to enter. Other accounts:
+          sam@demo.com, jordan@demo.com (password <code style="color: var(--accent)">demo123</code>).
+        </p>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="app" class="app" aria-hidden="true">
+      <header class="app-header">
+        <div class="app-brand">Roommate</div>
+        <div class="app-user">
+          <span id="header-greeting">Hi</span>
+          <button type="button" class="btn-logout" id="btn-logout">Log out</button>
+        </div>
+      </header>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main">
+        <button type="button" class="nav-tab active" data-panel="profile" role="tab" aria-selected="true">
+          Profile
+        </button>
+        <button type="button" class="nav-tab" data-panel="discover" role="tab" aria-selected="false">
+          Discover
+        </button>
+        <button type="button" class="nav-tab" data-panel="chat" role="tab" aria-selected="false">
+          Messages
+        </button>
+      </nav>
+
+      <main class="app-main">
+        <section id="panel-profile" class="panel active" role="tabpanel">
+          <h2>Your profile</h2>
+          <p style="color: var(--muted); margin-bottom: 1.25rem; font-size: 0.95rem">
+            Update how others see you. Changes save in this browser (demo data).
+          </p>
+          <form id="profile-form">
+            <div class="profile-card">
+              <div class="profile-head">
+                <div class="avatar" id="profile-avatar-preview">A</div>
+                <div>
+                  <h3 id="profile-display-name">Name</h3>
+                  <p style="color: var(--muted); margin: 0; font-size: 0.9rem" id="profile-email-display"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pf-name">Name</label>
+                <input id="pf-name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="pf-bio">Bio</label>
+                <textarea id="pf-bio" placeholder="A few words about you…"></textarea>
+              </div>
+              <div class="profile-row">
+                <div class="field">
+                  <label for="pf-city">City</label>
+                  <input id="pf-city" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="pf-neighborhood">Neighborhood</label>
+                  <input id="pf-neighborhood" type="text" />
+                </div>
+              </div>
+              <div class="profile-row">
+                <div class="field">
+                  <label for="pf-budget-min">Budget min ($/mo)</label>
+                  <input id="pf-budget-min" type="number" min="0" step="50" required />
+                </div>
+                <div class="field">
+                  <label for="pf-budget-max">Budget max ($/mo)</label>
+                  <input id="pf-budget-max" type="number" min="0" step="50" required />
+                </div>
+              </div>
+              <div class="field">
+                <span id="pf-prefs-label">Lifestyle & preferences</span>
+                <div class="tag-grid" id="pf-prefs" role="group" aria-labelledby="pf-prefs-label"></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="max-width: 200px">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="panel-discover" class="panel" role="tabpanel" hidden>
+          <h2>Discover</h2>
+          <p style="color: var(--muted); margin-bottom: 1.25rem; font-size: 0.95rem">
+            Sorted by compatibility (location, budget overlap, shared preferences).
+          </p>
+          <div id="match-list" class="match-list"></div>
+        </section>
+
+        <section id="panel-chat" class="panel" role="tabpanel" hidden>
+          <h2>Messages</h2>
+          <p style="color: var(--muted); margin-bottom: 1.25rem; font-size: 0.95rem">
+            Chat is stored locally in your browser for this demo.
+          </p>
+          <div class="chat-layout">
+            <div class="chat-list-panel" id="chat-list"></div>
+            <div class="chat-thread-panel" id="chat-thread-wrap">
+              <div class="chat-placeholder" id="chat-placeholder">Select a conversation</div>
+              <div id="chat-active" class="hidden">
+                <div class="chat-thread-head" id="chat-partner-name">—</div>
+                <div class="chat-messages" id="chat-messages"></div>
+                <form class="chat-input-row" id="chat-form">
+                  <input type="text" id="chat-input" placeholder="Type a message…" autocomplete="off" />
+                  <button type="submit" class="btn-sm">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
